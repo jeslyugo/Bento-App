@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bento: lay out your work as a bento grid</title>
+<meta name="description" content="Drop your pictures and Bento lays them out as a bento grid. Shuffle, add a title and a number, and download a sharp PNG sized for a post or a slide. Your pictures never leave your browser.">
+<meta name="theme-color" content="#111112">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bento: lay out your work as a bento grid">
+<meta property="og:description" content="Drop your pictures, shuffle until it clicks, and download a sharp post or slide. Nothing is uploaded.">
+<meta property="og:image" content="/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A bento grid of design work in the Bento editor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bento: lay out your work as a bento grid">
+<meta name="twitter:description" content="Drop your pictures, shuffle until it clicks, and download a sharp post or slide. Nothing is uploaded.">
+<meta name="twitter:image" content="/og.png">
+
+<link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="bar">
+    <div class="brand" aria-label="Bento">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>bento</span>
+    </div>
+    <div class="sizes" id="sizes" aria-label="Size"></div>
+    <div class="bar-actions">
+    <button class="btn btn-quiet" id="videoBtn" type="button" disabled title="Download an MP4 video">
+      <i data-icon="film"></i><span class="btn-label">MP4</span>
+    </button>
+    <button class="btn btn-lime" id="downloadBtn" type="button" disabled>
+      <i data-icon="download"></i><span class="btn-label">Download PNG</span>
+    </button>
+    </div>
+  </header>
+
+  <main class="work">
+    <aside class="rail" aria-label="Layouts">
+      <h2>Layouts</h2>
+      <div class="layouts" data-layouts data-max="76x62" role="radiogroup" aria-label="Layout"></div>
+      <p class="hint">Shuffle moves your pictures around inside the layout you pick.</p>
+    </aside>
+
+    <section class="tray" id="tray">
+      <div class="stage-area" id="stageArea">
+        <div class="stage" id="stage" aria-label="Your bento grid">
+          <div class="grain" id="grain"></div>
+          <div class="empty" id="empty">
+            <p class="empty-title">Drop your pictures here</p>
+            <p class="empty-sub">Pictures and short clips. Bento lays them out for you. Nothing is uploaded.</p>
+            <div class="empty-actions">
+              <button class="btn btn-ink" type="button" data-action="pick"><i data-icon="image-plus"></i><span>Choose pictures</span></button>
+              <button class="btn btn-ghost" type="button" data-action="sample"><i data-icon="sparkles"></i><span>Try the sample set</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tray-actions">
+        <button class="shuffle" id="shuffleBtn" type="button" disabled>
+          <span class="shuffle-icon"><i data-icon="shuffle"></i></span><span>Shuffle</span>
+        </button>
+        <button class="btn btn-quiet btn-tall" type="button" data-action="pick" id="addBtn"><i data-icon="image-plus"></i><span>Add pictures</span></button>
+      </div>
+      <div class="selbar" id="selbar" role="toolbar" aria-label="Selected box" hidden>
+        <div class="step"><span class="step-lbl">Width</span>
+          <button type="button" data-act="w-" aria-label="Narrower"><i data-icon="minus"></i></button><output id="selW">1</output><button type="button" data-act="w+" aria-label="Wider"><i data-icon="plus"></i></button>
+        </div>
+        <div class="step"><span class="step-lbl">Height</span>
+          <button type="button" data-act="h-" aria-label="Shorter"><i data-icon="minus"></i></button><output id="selH">1</output><button type="button" data-act="h+" aria-label="Taller"><i data-icon="plus"></i></button>
+        </div>
+        <div class="sel-tools">
+          <button type="button" class="sel-btn" data-act="fit" title="Back to automatic size" aria-label="Back to automatic size"><i data-icon="rotate-ccw"></i></button>
+          <button type="button" class="sel-btn" data-act="edit" title="Edit text" aria-label="Edit text"><i data-icon="type"></i></button>
+          <button type="button" class="sel-btn" data-act="hide" title="Leave out of the grid" aria-label="Leave out of the grid"><i data-icon="eye-off"></i></button>
+          <button type="button" class="sel-btn sel-danger" data-act="delete" title="Delete picture" aria-label="Delete picture"><i data-icon="trash-2"></i></button>
+          <button type="button" class="sel-done" data-act="done">Done</button>
+        </div>
+      </div>
+      <p class="tray-hint" id="trayHint">Tap a box to resize, hide or delete it. Drag one onto another to swap them.</p>
+    </section>
+
+    <aside class="panel" id="panel" aria-label="Settings">
+      <nav class="tabs" role="tablist">
+        <button role="tab" type="button" data-tab="pictures"><i data-icon="images"></i><span>Pictures</span></button>
+        <button role="tab" type="button" data-tab="layout"><i data-icon="layout-grid"></i><span>Layout</span></button>
+        <button role="tab" type="button" data-tab="text"><i data-icon="type"></i><span>Text</span></button>
+        <button role="tab" type="button" data-tab="style"><i data-icon="palette"></i><span>Style</span></button>
+      </nav>
+
+      <div class="sections">
+        <section class="section" data-section="pictures">
+          <div class="card">
+            <div class="row-actions">
+              <button class="btn btn-quiet" type="button" data-action="pick"><i data-icon="image-plus"></i><span>Add pictures</span></button>
+              <button class="btn btn-quiet" type="button" data-action="sample"><i data-icon="sparkles"></i><span>Sample set</span></button>
+            </div>
+            <div class="thumbs" id="thumbs"></div>
+            <p class="hint" id="picHint">Add as many as you like. They stay on this device.</p>
+            <button class="link-btn" type="button" id="clearBtn" hidden><i data-icon="trash-2"></i><span>Remove all pictures</span></button>
+          </div>
+        </section>
+
+        <section class="section" data-section="layout">
+          <div class="layouts" data-layouts data-max="132x88" role="radiogroup" aria-label="Layout"></div>
+          <p class="hint">Shuffle moves your pictures around inside the layout you pick.</p>
+        </section>
+
+        <section class="section" data-section="text">
+          <div class="card">
+            <label class="switch-row"><span>Title box</span><input type="checkbox" class="switch" id="titleOn"></label>
+            <div class="fields" id="titleFields">
+              <input class="input" id="titleText" type="text" maxlength="80" placeholder="Selected work" autocomplete="off" aria-label="Title">
+              <input class="input" id="titleNote" type="text" maxlength="40" placeholder="Small line, like your name (optional)" autocomplete="off" aria-label="Small line">
+              <div class="swatches" id="titleFill" aria-label="Title box colour"></div>
+            </div>
+          </div>
+          <div class="card">
+            <label class="switch-row"><span>Number box</span><input type="checkbox" class="switch" id="numberOn"></label>
+            <div class="fields" id="numberFields">
+              <div class="pair">
+                <input class="input input-num" id="numberValue" type="text" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="Number">
+                <input class="input" id="numberLabel" type="text" maxlength="24" placeholder="pieces" autocomplete="off" aria-label="Label">
+              </div>
+              <p class="hint">Leave the number empty to count your pictures.</p>
+              <div class="swatches" id="numberFill" aria-label="Number box colour"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" data-section="style">
+          <div class="card">
+            <label class="switch-row"><span>Gentle drift</span><input type="checkbox" class="switch" id="driftOn"></label>
+            <p class="hint">Boxes float a few pixels. It plays here and in the MP4; the PNG stays still.</p>
+          </div>
+          <div class="card card-sliders">
+            <label class="slider-row"><span>Gap</span><output id="gapOut"></output>
+              <input type="range" id="gap" min="0" max="48" step="1"></label>
+            <label class="slider-row"><span>Corners</span><output id="radiusOut"></output>
+              <input type="range" id="radius" min="0" max="64" step="1"></label>
+          </div>
+          <div class="card">
+            <span class="card-title">Background</span>
+            <div class="segmented" id="bgMode" role="radiogroup" aria-label="Background type">
+              <button type="button" data-mode="color" role="radio">Colour</button>
+              <button type="button" data-mode="gradient" role="radio">Gradient</button>
+              <button type="button" data-mode="grain" role="radio">Grain</button>
+            </div>
+            <div class="swatches swatches-bg" id="bgSwatches"></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="out-card" id="dims" aria-live="polite"></div>
+    </aside>
+  </main>
+</div>
+
+<div class="dropzone" id="dropzone" aria-hidden="true"><div><i data-icon="upload"></i><p>Drop to add pictures</p></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="fileInput" accept="image/*,video/*" multiple hidden>
+
+<script src="icons.js"></script>
+<script src="vendor/mp4-muxer.js" defer></script>
+<script src="app.js"></script>
+</body>
+</html>
